@@ -245,4 +245,8 @@ html:has(dialog[open]){overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
+  /* o cliente quer ver o fade e as prévias: aqui fica só o fade, sem deslizar */
+  .rv{translate:none!important;transition:opacity .8s ease!important}
+  .rv.is-in{transition-delay:var(--d,0s)!important}
+  .work__preview{transition:opacity .5s ease!important}
 }

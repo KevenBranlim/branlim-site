@@ -64,9 +64,12 @@ Os mesmos valores também estão escritos no HTML como fallback sem JavaScript.
   O `href` desses links aponta para o WhatsApp, então sem JavaScript (ou sem suporte a `<dialog>`) o link abre o WhatsApp direto.
   `#form` (orçamento) e `#faq-form` (dúvida) montam a mensagem e abrem `wa.me`.
 - **Prévia dos trabalhos** (`workPreviews`): cards com `data-preview` ganham um `<video class="work__preview">` mudo em loop.
-  Com mouse (`hover: hover`), toca no `mouseenter`; no toque, toca o card na faixa central da tela. Classe `.is-live` faz o fade.
+  Em qualquer aparelho toca o card na faixa central da tela (IntersectionObserver, `rootMargin -30%`); com mouse (`hover: hover`), também no `mouseenter`.
+  Classe `.is-live` faz o fade. Ignora `prefers-reduced-motion` e `saveData` (pedido do cliente), tenta de novo a cada toque
+  (iPhone em economia de bateria) e para tudo ao clicar num card ou com qualquer `<dialog>` aberto.
 - **Revelação na rolagem** (`revelar`): títulos de seção, showreel, cards, trabalhos e blocos do rodapé ganham `.rv`; um IntersectionObserver
   põe `.is-in` ao entrar (cascata via `--d`) e tira quando o bloco sai por baixo (fade out ao subir). Usa `translate`, não `transform`.
+  Com `prefers-reduced-motion`, continua ativo, mas só com fade (sem deslizar).
 - **Vídeo de fundo do hero**: os caminhos ficam em `data-src` (PC) e `data-src-celular` (≤900px, `headline-720.mp4`) no `<video id="hero-video">`.
   Um `<script>` inline logo abaixo já define o `src` (o download começa sem esperar CSS e fontes). Em `main.js`, `heroVideo`
   só mostra o vídeo (fade) no evento `playing`, pausa fora da tela, com a aba oculta e com qualquer `<dialog>` aberto,

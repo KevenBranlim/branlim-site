@@ -107,7 +107,8 @@ const CONFIG = {
   // Revelação na rolagem: cada bloco aparece com fade ao entrar na tela (descendo)
   // e some com fade quando sai por baixo (subindo). Sem JavaScript, tudo fica visível.
   (function revelar(){
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // roda mesmo com "Reduzir movimento" ligado (aí o CSS faz só o fade, sem deslizar)
+    if (!('IntersectionObserver' in window)) return;
     const itens = document.querySelectorAll('main .sec-head, .player, .card, .work, .footer__faq, .footer__logo, .footer__channels, .footer__bar');
     const io = new IntersectionObserver(es => {
       // os que entram juntos aparecem em cascata, de cima para baixo
@@ -120,40 +121,47 @@ const CONFIG = {
     itens.forEach(el => { el.classList.add('rv'); io.observe(el); });
   })();
 
-  // Trabalhos: prévia rodando (no PC ao passar o mouse; no celular quando o card passa pelo meio da tela)
+  // Trabalhos: prévia rodando. Em qualquer aparelho, roda o card que passa pela faixa do meio da tela
+  // ao rolar; no PC, passar o mouse também roda. Roda mesmo com "Reduzir movimento" ou economia de dados
+  // (são clipes curtos, sem som). Se o navegador barrar (iPhone em economia de bateria), tenta de novo no próximo toque.
   (function workPreviews(){
-    const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const economia = navigator.connection && navigator.connection.saveData;
-    if (calmo || economia) return;
     const cards = [...document.querySelectorAll('.work[data-preview]')];
+    if (!cards.length) return;
+    const noMeio = new Set(), mouse = new Set();
     const vid = card => {
       if (card._v) return card._v;
       const v = document.createElement('video');
-      v.className = 'work__preview'; v.muted = true; v.loop = true; v.playsInline = true;
-      v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.preload = 'auto';
+      v.className = 'work__preview'; v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+      v.setAttribute('aria-hidden', 'true'); v.preload = 'auto';
       v.src = card.dataset.preview;
       v.addEventListener('playing', () => card.classList.add('is-live'));
+      v.addEventListener('canplay', () => { if (querRodar(card) && v.paused) play(card); });
       card.querySelector('.work__frame').insertBefore(v, card.querySelector('.work__play'));
       return card._v = v;
     };
-    const play = card => { if (lb.open) return; const p = vid(card).play(); if (p) p.catch(() => {}); };
-    const stop = card => { card.classList.remove('is-live'); if (card._v) card._v.pause(); };
+    const querRodar = card => (noMeio.has(card) || mouse.has(card)) && !document.hidden && !document.querySelector('dialog[open]');
+    const play = card => { if (!querRodar(card)) return; const p = vid(card).play(); if (p) p.catch(() => {}); };
+    const stop = card => { if (querRodar(card)) return; card.classList.remove('is-live'); if (card._v) card._v.pause(); };
+    const pararTodos = () => cards.forEach(c => { c.classList.remove('is-live'); if (c._v) c._v.pause(); });
 
-    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      cards.forEach(c => {
-        c.addEventListener('mouseenter', () => play(c));
-        c.addEventListener('mouseleave', () => stop(c));
-        c.addEventListener('focus', () => play(c));
-        c.addEventListener('blur', () => stop(c));
-        c.addEventListener('click', () => stop(c));
-      });
-    } else if ('IntersectionObserver' in window) {
-      // faixa do meio da tela: o card que estiver ali roda a prévia
-      const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play(e.target) : stop(e.target)),
-        { rootMargin: '-30% 0px -30% 0px' });
-      cards.forEach(c => { io.observe(c); c.addEventListener('click', () => stop(c)); });
-      document.addEventListener('visibilitychange', () => { if (document.hidden) cards.forEach(stop); });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { noMeio.add(e.target); play(e.target); } else { noMeio.delete(e.target); stop(e.target); }
+      }), { rootMargin: '-30% 0px -30% 0px' });
+      cards.forEach(c => io.observe(c));
     }
+    if (matchMedia('(hover: hover)').matches) {
+      cards.forEach(c => {
+        c.addEventListener('mouseenter', () => { mouse.add(c); play(c); });
+        c.addEventListener('mouseleave', () => { mouse.delete(c); stop(c); });
+      });
+    }
+    cards.forEach(c => c.addEventListener('click', () => { mouse.delete(c); pararTodos(); }));   // abriu o vídeo: para todas as prévias
+    // iPhone em economia de bateria só deixa tocar depois de um toque: tenta de novo a cada toque/rolagem com o dedo
+    const reTentar = () => cards.forEach(c => { if (querRodar(c) && (!c._v || c._v.paused)) play(c); });
+    ['touchend', 'click'].forEach(ev => document.addEventListener(ev, reTentar, { passive: true }));
+    document.addEventListener('visibilitychange', () => document.hidden ? pararTodos() : reTentar());
   })();
 
   // Janelas (orçamento e FAQ): todo link com data-abre="<id da janela>" abre a janela
