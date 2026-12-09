@@ -61,10 +61,10 @@ Os mesmos valores também estão escritos no HTML como fallback sem JavaScript.
 
 ## Comportamentos (`main.js`)
 
-- **Prévia no hero** (`heroPreview`): monta `.hero__shot` (capas com Ken Burns) e um único `YT.Player` mudo
+- **Prévia no hero** (`heroPreview`): sem foto de capa (pedido do cliente): fundo azul e um único `YT.Player` mudo
   (`youtube-nocookie`, `controls=0`) em `.hero__clip`, que troca de vídeo com `loadVideoById` a cada `previaSegundos`.
-  O vídeo só aparece depois do estado `PLAYING`; se o YouTube falhar, ficam as capas. Pausa fora da tela,
-  com a aba oculta e com o lightbox aberto. Com `prefers-reduced-motion` ou economia de dados, só a capa.
+  O vídeo só aparece (fade) depois do estado `PLAYING`; se o YouTube falhar, fica o fundo azul. Pausa fora da tela,
+  com a aba oculta e com o lightbox aberto. Com `prefers-reduced-motion` ou economia de dados, só o fundo azul.
   O botão `#hero-now` abre o card correspondente no lightbox.
 
 - **Timecode REC** no hero, a 24 fps (desligado com `prefers-reduced-motion`).

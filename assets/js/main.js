@@ -84,29 +84,19 @@ const CONFIG = {
     });
   });
 
-  // Prévia no topo: capas trocando + vídeo sem som por cima
+  // Prévia no topo: vídeos sem som, um atrás do outro
   (function heroPreview(){
     const bg = $('#hero-bg'), now = $('#hero-now'), nowT = $('#hero-now-t');
     const ytId = u => (u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/) || [])[1];
     const slides = (CONFIG.previa || []).map(it => {
       const card = document.querySelector('.work[data-video="' + it.video + '"]');
-      const id = ytId(it.video), img = card && card.querySelector('.work__frame img');
-      return { ...it, id, card,
-        titulo: card ? card.querySelector('.work__title').textContent : '',
-        capa: id ? 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg' : (img ? img.src : '') };
+      return { ...it, id: ytId(it.video), card,
+        titulo: card ? card.querySelector('.work__title').textContent : '' };
     }).filter(sl => sl.id || /\.mp4(\?|$)/i.test(sl.video));
     if (!slides.length) return;
 
-    // Capas (sempre aparecem; o vídeo entra por cima quando carregar)
+    // Sem foto de capa: o fundo fica azul até o vídeo começar a rodar
     bg.innerHTML = '';
-    const shots = slides.map(sl => {
-      const im = document.createElement('img');
-      im.className = 'hero__shot'; im.alt = ''; im.src = sl.capa;
-      const reserva = () => { if (sl.id && !im.src.includes('sddefault')) im.src = 'https://i.ytimg.com/vi/' + sl.id + '/sddefault.jpg'; };
-      im.onerror = reserva;
-      im.onload = () => { if (im.naturalWidth <= 120) reserva(); };   // sem capa HD, o YouTube manda uma imagem cinza pequena
-      bg.appendChild(im); return im;
-    });
     const clip = document.createElement('div'); clip.className = 'hero__clip'; bg.appendChild(clip);
 
     const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -117,7 +107,6 @@ const CONFIG = {
     function mostrar(n){
       i = (n + slides.length) % slides.length;
       const sl = slides[i];
-      shots.forEach((im, k) => im.classList.toggle('is-on', k === i));
       if (sl.card) { nowT.textContent = sl.titulo; now.hidden = false; }
       else now.hidden = true;
       clip.classList.remove('is-on');

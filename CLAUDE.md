@@ -33,7 +33,7 @@ Contexto para o Claude retomar o trabalho neste repositório sem precisar do his
 - **Pendente:** o cliente pode querer domínio próprio no futuro (registro.br; branlimfilms.com.br e branlim.com.br estavam livres em 12/11/2026).
 
 - Prévia do hero (pedido em 09/12/2026, referência viniwedding63.netlify.app): trechos dos trabalhos horizontais do YouTube
-  rodando sem som no fundo, lista em `CONFIG.previa` (`inicio` = segundo do trecho, chutado; ajuste se o cliente pedir).
+  rodando sem som no fundo, **sem foto de capa** (o cliente não quer imagem parada no começo), lista em `CONFIG.previa` (`inicio` = segundo do trecho, chutado; ajuste se o cliente pedir).
   Se o cliente mandar um .mp4 curto, ele pode entrar na lista (fica mais leve e limpo que o YouTube).
 
 ### Trabalhos (6 cards, todos reais)

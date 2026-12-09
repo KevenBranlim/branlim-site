@@ -30,10 +30,8 @@ a{color:var(--ceu)} a:hover{color:var(--gelo)}
 
 /* HERO */
 .hero{position:relative;overflow:hidden;background:var(--noite);min-height:100svh;display:flex;flex-direction:column}
-/* Prévia em vídeo no fundo: capas (Ken Burns) + vídeo do YouTube/mp4 por cima */
+/* Prévia em vídeo no fundo (sem foto: começa no azul e o vídeo aparece quando roda) */
 .hero__bg{position:absolute;inset:0;overflow:hidden;container-type:size;background:var(--noite-2);pointer-events:none}
-.hero__shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity 1.4s ease,transform 12s linear}
-.hero__shot.is-on{opacity:1;transform:scale(1)}
 .hero__clip{position:absolute;top:50%;left:50%;width:max(100cqw,177.78cqh);height:max(56.25cqw,100cqh);transform:translate(-50%,-50%);opacity:0;transition:opacity 1s ease}
 .hero__clip.is-on{opacity:1}
 .hero__clip iframe{position:absolute;left:0;top:-25%;width:100%;height:150%;border:0} /* sobra em cima/embaixo esconde o título do YouTube */
