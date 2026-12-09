@@ -14,7 +14,7 @@ Site estático: HTML + CSS + JavaScript puro. Fonte Poppins (100–900, Google F
 │   ├── css/style.css       # Estilos (variáveis de cor em :root)
 │   ├── js/main.js          # CONFIG + comportamentos
 │   ├── img/logo.svg        # Logo vetorial (logo.png: versão transparente)
-│   └── video/              # Vídeo de fundo do hero (1080p e 720p, H.264 sem áudio)
+│   └── video/              # Vídeo de fundo do hero (1080p e 720p) e previa/ (clipes dos cards), H.264 sem áudio
 ├── .nojekyll               # Desliga o Jekyll no GitHub Pages
 └── README.md
 ```
@@ -62,6 +62,8 @@ Os mesmos valores também estão escritos no HTML como fallback sem JavaScript.
 
 ## Comportamentos (`main.js`)
 
+- **Prévia dos trabalhos** (`workPreviews`): cards com `data-preview` ganham um `<video class="work__preview">` mudo em loop.
+  Com mouse (`hover: hover`), toca no `mouseenter`; no toque, toca o card na faixa central da tela. Classe `.is-live` faz o fade.
 - **Vídeo de fundo do hero** (`heroVideo`): escolhe `CONFIG.videoTopoCelular` (≤900px) ou `CONFIG.videoTopo`,
   toca mudo em loop e só aparece (fade) no evento `playing`. Pausa fora da tela, com a aba oculta e com o lightbox aberto.
   Com `prefers-reduced-motion` ou economia de dados, não carrega o vídeo.

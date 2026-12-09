@@ -98,6 +98,42 @@ const CONFIG = {
     tocar();
   })();
 
+  // Trabalhos: prévia rodando (no PC ao passar o mouse; no celular quando o card passa pelo meio da tela)
+  (function workPreviews(){
+    const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const economia = navigator.connection && navigator.connection.saveData;
+    if (calmo || economia) return;
+    const cards = [...document.querySelectorAll('.work[data-preview]')];
+    const vid = card => {
+      if (card._v) return card._v;
+      const v = document.createElement('video');
+      v.className = 'work__preview'; v.muted = true; v.loop = true; v.playsInline = true;
+      v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.preload = 'auto';
+      v.src = card.dataset.preview;
+      v.addEventListener('playing', () => card.classList.add('is-live'));
+      card.querySelector('.work__frame').insertBefore(v, card.querySelector('.work__play'));
+      return card._v = v;
+    };
+    const play = card => { if (lb.open) return; const p = vid(card).play(); if (p) p.catch(() => {}); };
+    const stop = card => { card.classList.remove('is-live'); if (card._v) card._v.pause(); };
+
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      cards.forEach(c => {
+        c.addEventListener('mouseenter', () => play(c));
+        c.addEventListener('mouseleave', () => stop(c));
+        c.addEventListener('focus', () => play(c));
+        c.addEventListener('blur', () => stop(c));
+        c.addEventListener('click', () => stop(c));
+      });
+    } else if ('IntersectionObserver' in window) {
+      // faixa do meio da tela: o card que estiver ali roda a prévia
+      const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play(e.target) : stop(e.target)),
+        { rootMargin: '-30% 0px -30% 0px' });
+      cards.forEach(c => { io.observe(c); c.addEventListener('click', () => stop(c)); });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) cards.forEach(stop); });
+    }
+  })();
+
   // Máscara simples para o telefone
   $('#f-whats').addEventListener('input', e => {
     const d = e.target.value.replace(/\D/g, '').slice(0, 11);
