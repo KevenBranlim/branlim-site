@@ -13,7 +13,7 @@ Site estático: HTML + CSS + JavaScript puro. Fonte Poppins (100–900, Google F
 ├── assets/
 │   ├── css/style.css       # Estilos (variáveis de cor em :root)
 │   ├── js/main.js          # CONFIG + comportamentos
-│   ├── img/logo.svg        # Logo vetorial (logo.png: versão transparente)
+│   ├── img/                # logo.svg (logo.png: versão transparente) e fade-*.png (degradês com pontilhado)
 │   └── video/              # Vídeo de fundo do hero (1080p e 720p) e previa/ (clipes dos cards), H.264 sem áudio
 ├── .nojekyll               # Desliga o Jekyll no GitHub Pages
 └── README.md
@@ -62,8 +62,8 @@ Os mesmos valores também estão escritos no HTML como fallback sem JavaScript.
 
 ## Comportamentos (`main.js`)
 
-- **Janela de orçamento** (`budgetDialog`): links `#contato` abrem `#orcamento` (`<dialog>`); o `#form` é movido para `.orc__slot`
-  e devolvido ao lugar original (marcado por um comentário) no evento `close`. Sem suporte a `<dialog>`, o link rola até o Contato.
+- **Janela de orçamento** (`budgetDialog`): links com `data-orcamento` abrem `#orcamento` (`<dialog>`), que contém o `#form`.
+  O `href` desses links aponta para o WhatsApp, então sem JavaScript (ou sem suporte a `<dialog>`) o link abre o WhatsApp direto.
 - **Prévia dos trabalhos** (`workPreviews`): cards com `data-preview` ganham um `<video class="work__preview">` mudo em loop.
   Com mouse (`hover: hover`), toca no `mouseenter`; no toque, toca o card na faixa central da tela. Classe `.is-live` faz o fade.
 - **Vídeo de fundo do hero** (`heroVideo`): escolhe `CONFIG.videoTopoCelular` (≤900px) ou `CONFIG.videoTopo`,
@@ -79,9 +79,9 @@ Os mesmos valores também estão escritos no HTML como fallback sem JavaScript.
 
 ## Design
 
-- **Cores** (`:root` em `style.css`, paleta Navy + Butter): `--noite #16324B` (Navy), `--noite-2 #11293F`, `--royal #2C5A82`,
-  `--ceu #E6D3A3`, `--gelo`/`--papel #F3EDDD` (Butter), `--papel-2 #FBF8F0`, `--areia #EBE2CA` (fundo do Contato).
-- **Fontes**: Outfit (300/400/700) e IBM Plex Mono (400/500), via Google Fonts.
+- **Cores** (`:root` em `style.css`, paleta mesclada): `--preto #070809` (Authentic Black), `--noite #16324B` (Navy),
+  `--royal #2C5A82`, `--ceu`/`--areia #E4DBCA` (Crispy Ivory), `--gelo`/`--papel #F3EDDD` (Butter), `--papel-2 #FBF8F0`.
+- **Fonte**: Poppins (100–900), via Google Fonts. `--mono` também aponta para ela (rótulos em maiúsculas espaçadas).
 - **Layout**: responsivo com `clamp()`, grid `auto-fit` e `flex-wrap`; breakpoint em 640px.
 
 ## Pendências de conteúdo
