@@ -82,19 +82,27 @@ const CONFIG = {
     const v = $('#hero-video');
     if (!v) return;
     const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const economia = navigator.connection && navigator.connection.saveData;
-    if (calmo || economia) return;                       // fica só o fundo escuro
-    v.muted = true;
+    if (calmo) return;                                   // fica só o fundo escuro
+    v.muted = true; v.defaultMuted = true; v.playsInline = true;
     v.src = matchMedia('(max-width: 900px)').matches ? CONFIG.videoTopoCelular : CONFIG.videoTopo;
     v.addEventListener('playing', () => v.classList.add('is-on'));
-    const tocar = () => { const pr = v.play(); if (pr) pr.catch(() => {}); };
-    // Pausa fora da tela, com a aba escondida e com a janela de vídeo aberta
+    // Pausa fora da tela, com a aba escondida e com qualquer janela aberta (vídeo, orçamento, FAQ):
+    // assim o celular fica leve para animar a janela
     let visivel = true;
-    const atualizar = () => (visivel && !document.hidden && !lb.open) ? tocar() : v.pause();
+    const janelaAberta = () => !!document.querySelector('dialog[open]');
+    const pode = () => visivel && !document.hidden && !janelaAberta();
+    const tocar = () => { if (!pode()) return; const pr = v.play(); if (pr) pr.catch(() => {}); };
+    const atualizar = () => pode() ? tocar() : v.pause();
     if ('IntersectionObserver' in window) new IntersectionObserver(es => { visivel = es[0].isIntersecting; atualizar(); }).observe($('.hero'));
     document.addEventListener('visibilitychange', atualizar);
-    lb.addEventListener('close', atualizar);
-    document.querySelectorAll('[data-video]').forEach(c => c.addEventListener('click', () => setTimeout(atualizar)));
+    document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', atualizar));
+    document.querySelectorAll('[data-video], [data-abre]').forEach(c => c.addEventListener('click', () => setTimeout(atualizar)));
+    // Alguns navegadores (Safari em modo economia de bateria, Chrome com economia de dados)
+    // barram o vídeo automático: tenta de novo quando carregar e no primeiro toque na tela
+    v.addEventListener('canplay', tocar);
+    const noToque = () => { if (v.paused) tocar(); };
+    ['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, noToque, { passive: true }));
+    v.addEventListener('playing', () => ['touchend', 'click', 'keydown'].forEach(ev => document.removeEventListener(ev, noToque)), { once: true });
     tocar();
   })();
 

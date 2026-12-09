@@ -162,7 +162,7 @@ a{color:var(--ceu)} a:hover{color:var(--gelo)}
 
 /* JANELA DE ORÇAMENTO */
 html:has(dialog[open]){overflow:hidden}
-.orc{width:min(560px,calc(100vw - 32px));max-width:none;max-height:calc(100svh - 32px);padding:0;border:0;border-radius:16px;background:var(--papel-2);color:var(--noite);box-shadow:0 40px 120px rgba(0,0,0,.55);overflow:hidden}
+.orc{will-change:transform,opacity;width:min(560px,calc(100vw - 32px));max-width:none;max-height:calc(100svh - 32px);padding:0;border:0;border-radius:16px;background:var(--papel-2);color:var(--noite);box-shadow:0 40px 120px rgba(0,0,0,.55);overflow:hidden}
 .orc::backdrop{background:rgba(7,8,9,.78);backdrop-filter:blur(8px)}
 /* Abre: sobe e cresce de leve, rápido e suave; o fundo escurece junto; o conteúdo entra em cascata. Fecha: o inverso, mais curto (classe .fechando, via JS) */
 .orc[open]{animation:orc-in .3s cubic-bezier(.16,1,.3,1)}
@@ -218,6 +218,7 @@ html:has(dialog[open]){overflow:hidden}
   .play{width:80px;height:80px} .play svg{width:28px;height:28px}
   .player__label{bottom:24px;font-size:10px} .player__label--l{left:16px} .player__label--r{right:16px}
   .orc{width:100vw;max-height:94svh;margin:auto 0 0;border-radius:18px 18px 0 0}
+  .orc::backdrop{background:rgba(7,8,9,.86);backdrop-filter:none}   /* desfoque pesa no celular e travava a animação */
   .orc[open]{animation:orc-up .34s cubic-bezier(.16,1,.3,1)}
   .orc.fechando{animation:orc-down .24s cubic-bezier(.4,0,1,1) forwards}
   .orc__box{max-height:94svh;padding:24px 20px 20px}

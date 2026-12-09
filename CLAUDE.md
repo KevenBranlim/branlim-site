@@ -29,6 +29,8 @@ Contexto para o Claude retomar o trabalho neste repositório sem precisar do his
   WhatsApp `5599991540347` / (99) 99154-0347, Instagram `branlimm`. O e-mail público está no `CONFIG`.
 - **Janelas** usam `data-abre="<id>"`. **Orçamento** (09/12/2026): links com `data-abre="orcamento"` (menu, botão do topo, "Quero o meu aqui") abrem o `<dialog id="orcamento">`,
   onde mora o `<form id="form">`. O `href` desses links é o wa.me (funciona sem JavaScript). No celular a janela abre como gaveta de baixo.
+- **Animação das janelas** (09/12/2026): abre com `orc-in` (celular: `orc-up`), fundo em fade e conteúdo em cascata; fecha pela função `fechar()` do `main.js`
+  (classe `.fechando`, depois `close()`). No celular o fundo não tem desfoque (pesava e travava a animação). O ✕ tem `z-index:2` (sem isso o título animado cobre o botão).
 - **FAQ** (09/12/2026): botão "FAQ · Tirar dúvidas" no fim da página (`.footer__faq`, antes da logo do rodapé) abre o `<dialog id="faq">`
   com nome + dúvida; envia para o WhatsApp como "Olá, Branlim! Tenho uma dúvida." Não há perguntas e respostas prontas:
   se o cliente mandar uma lista, dá para pôr um acordeão (`<details>`) acima do formulário. Não invente respostas sobre preço, prazo ou região.
@@ -43,7 +45,9 @@ Contexto para o Claude retomar o trabalho neste repositório sem precisar do his
 - Vídeo de fundo do hero (09/12/2026, referência viniwedding63.netlify.app): montagem feita pelo cliente (37 s, sem som, em loop),
   hospedada no próprio repositório: `assets/video/headline-1080.mp4` (PC, ~14 MB) e `headline-720.mp4` (celular ≤900px, ~7,5 MB).
   Caminhos em `CONFIG.videoTopo` / `CONFIG.videoTopoCelular`. **Sem foto de capa** (o cliente não quer imagem parada): fundo escuro até o vídeo rodar.
-  Original de 380 MB comprimido com ffmpeg: `-an -c:v libx264 -preset slow -crf 26 -maxrate 3500k -bufsize 7000k -g 48 -movflags +faststart`
+  Original de 380 MB comprimido com ffmpeg: `-an -c:v libx264 -preset slow -crf 26 -maxrate 3500k -bufsize 7000k -g 48 -dn -write_tmcd 0 -movflags +faststart`
+  (o `-dn -write_tmcd 0` tira a trilha de timecode do original; em 09/12/2026 ela estava nos arquivos e o vídeo não rodava no navegador de alguns celulares).
+  O JS tenta tocar de novo no `canplay` e no primeiro toque (Safari em economia de bateria barra o autoplay) e pausa o vídeo com qualquer `<dialog>` aberto.
   (720p: `-vf scale=1280:720 -crf 26 -maxrate 2000k`). Se ele mandar um vídeo novo, repita e mantenha cada arquivo bem abaixo de 100 MB (limite do GitHub).
 
 - **Degradês entre seções** (09/12/2026): só dois, `<div class="fade fade--preto-papel">` (topo → Showreel) e `fade--papel-preto` (Serviços → Trabalhos).
