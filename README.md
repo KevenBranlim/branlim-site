@@ -14,7 +14,7 @@ Site estático: HTML + CSS + JavaScript puro. Fonte Poppins (100–900, Google F
 │   ├── css/style.css       # Estilos (variáveis de cor em :root)
 │   ├── js/main.js          # CONFIG + comportamentos
 │   ├── img/                # logo.svg (logo.png: versão transparente) e fade-*.png (degradês com pontilhado)
-│   └── video/              # Vídeo de fundo do hero (1080p e 720p) e previa/ (clipes dos cards), H.264 sem áudio
+│   └── video/              # Vídeo de fundo do hero (1080p e 540p) e previa/ (clipes dos cards), H.264 sem áudio
 ├── .nojekyll               # Desliga o Jekyll no GitHub Pages
 └── README.md
 ```
