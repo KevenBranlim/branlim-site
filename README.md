@@ -14,7 +14,7 @@ Site estático: HTML + CSS + JavaScript puro. Fonte Poppins (100–900, Google F
 │   ├── css/style.css       # Estilos (variáveis de cor em :root)
 │   ├── js/main.js          # CONFIG + comportamentos
 │   ├── img/                # logo.svg (logo.png: versão transparente) e fade-*.png (degradês com pontilhado)
-│   └── video/              # Vídeo de fundo do hero (1080p e 540p) e previa/ (clipes dos cards), H.264 sem áudio
+│   └── video/              # Vídeo de fundo do hero (1080p e 720p) e previa/ (clipes dos cards), H.264 sem áudio
 ├── .nojekyll               # Desliga o Jekyll no GitHub Pages
 └── README.md
 ```
@@ -65,7 +65,9 @@ Os mesmos valores também estão escritos no HTML como fallback sem JavaScript.
   `#form` (orçamento) e `#faq-form` (dúvida) montam a mensagem e abrem `wa.me`.
 - **Prévia dos trabalhos** (`workPreviews`): cards com `data-preview` ganham um `<video class="work__preview">` mudo em loop.
   Com mouse (`hover: hover`), toca no `mouseenter`; no toque, toca o card na faixa central da tela. Classe `.is-live` faz o fade.
-- **Vídeo de fundo do hero**: os caminhos ficam em `data-src` (PC) e `data-src-celular` (≤900px, `headline-540.mp4`) no `<video id="hero-video">`.
+- **Revelação na rolagem** (`revelar`): títulos de seção, showreel, cards, trabalhos e blocos do rodapé ganham `.rv`; um IntersectionObserver
+  põe `.is-in` ao entrar (cascata via `--d`) e tira quando o bloco sai por baixo (fade out ao subir). Usa `translate`, não `transform`.
+- **Vídeo de fundo do hero**: os caminhos ficam em `data-src` (PC) e `data-src-celular` (≤900px, `headline-720.mp4`) no `<video id="hero-video">`.
   Um `<script>` inline logo abaixo já define o `src` (o download começa sem esperar CSS e fontes). Em `main.js`, `heroVideo`
   só mostra o vídeo (fade) no evento `playing`, pausa fora da tela, com a aba oculta e com qualquer `<dialog>` aberto,
   e tenta tocar de novo no `canplay` e no primeiro toque (Safari em economia de bateria barra o autoplay).

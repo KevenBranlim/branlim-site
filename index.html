@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=2026120913">
+<link rel="stylesheet" href="assets/css/style.css?v=2026120914">
 </head>
 <body>
 
@@ -22,7 +22,7 @@
        O script logo abaixo já começa a baixar o vídeo, sem esperar o resto da página. -->
   <div class="hero__bg" aria-hidden="true">
     <video class="hero__video" id="hero-video" muted loop playsinline preload="auto" disablepictureinpicture tabindex="-1"
-           data-src="assets/video/headline-1080.mp4" data-src-celular="assets/video/headline-540.mp4"></video>
+           data-src="assets/video/headline-1080.mp4" data-src-celular="assets/video/headline-720.mp4"></video>
     <script>(function(v){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;v.muted=true;v.src=matchMedia('(max-width: 900px)').matches?v.dataset.srcCelular:v.dataset.src;var p=v.play();if(p)p.catch(function(){});})(document.getElementById('hero-video'));</script>
   </div>
   <svg class="grain" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
@@ -237,6 +237,6 @@
   <div class="lightbox__frame" id="lightbox-frame"></div>
 </dialog>
 
-<script src="assets/js/main.js?v=2026120913" defer></script>
+<script src="assets/js/main.js?v=2026120914" defer></script>
 </body>
 </html>

@@ -104,6 +104,22 @@ const CONFIG = {
     tocar();
   })();
 
+  // Revelação na rolagem: cada bloco aparece com fade ao entrar na tela (descendo)
+  // e some com fade quando sai por baixo (subindo). Sem JavaScript, tudo fica visível.
+  (function revelar(){
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const itens = document.querySelectorAll('main .sec-head, .player, .card, .work, .footer__faq, .footer__logo, .footer__channels, .footer__bar');
+    const io = new IntersectionObserver(es => {
+      // os que entram juntos aparecem em cascata, de cima para baixo
+      es.filter(e => e.isIntersecting)
+        .sort((a, b) => (a.boundingClientRect.top - b.boundingClientRect.top) || (a.boundingClientRect.left - b.boundingClientRect.left))
+        .forEach((e, i) => { e.target.style.setProperty('--d', Math.min(i, 5) * 0.09 + 's'); e.target.classList.add('is-in'); });
+      // só esconde o que saiu por BAIXO da tela; o que sai por cima continua visível
+      es.filter(e => !e.isIntersecting && e.boundingClientRect.top > 0).forEach(e => e.target.classList.remove('is-in'));
+    }, { rootMargin: '0px 0px -24px 0px' });
+    itens.forEach(el => { el.classList.add('rv'); io.observe(el); });
+  })();
+
   // Trabalhos: prévia rodando (no PC ao passar o mouse; no celular quando o card passa pelo meio da tela)
   (function workPreviews(){
     const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
