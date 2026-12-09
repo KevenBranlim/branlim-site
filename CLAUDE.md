@@ -56,7 +56,7 @@ Contexto para o Claude retomar o trabalho neste repositório sem precisar do his
   + pontilhado triangular de ±1 tom (média zero). O cliente reclamou duas vezes de faixas: **não volte para `linear-gradient` em CSS nem para grão por cima**
   (o grão clareava o preto e marcava linha). Se mudar uma cor, gere as imagens de novo. O topo termina no #070809 exato.
 - **Prévia nos Trabalhos** (09/12/2026): cada `.work` tem `data-preview="assets/video/previa/<nome>.mp4"` (3–8 s, sem som, ~100–600 KB).
-  Em todo aparelho roda o card que passa pela faixa do meio da tela ao rolar (IntersectionObserver, rootMargin -30%); no PC, o mouse em cima também roda.
+  PC: roda **só** ao passar o mouse (pedido do cliente em 09/12/2026). Celular: roda o card que passa pela faixa do meio da tela ao rolar (IntersectionObserver, rootMargin -30%).
   **Roda mesmo com "Reduzir movimento" ou economia de dados** (o cliente não via as prévias nem o fade por isso; o fade da rolagem também ignora essa opção, só sem deslizar).
   Se o navegador barrar (iPhone em economia de bateria), tenta de novo a cada toque. Ao abrir um vídeo, todas as prévias param.
   Os clipes foram recortados da montagem do topo (verticais = painel esquerdo das telas divididas, `crop=608:1080:8:0`).

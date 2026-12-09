@@ -64,7 +64,7 @@ Os mesmos valores também estão escritos no HTML como fallback sem JavaScript.
   O `href` desses links aponta para o WhatsApp, então sem JavaScript (ou sem suporte a `<dialog>`) o link abre o WhatsApp direto.
   `#form` (orçamento) e `#faq-form` (dúvida) montam a mensagem e abrem `wa.me`.
 - **Prévia dos trabalhos** (`workPreviews`): cards com `data-preview` ganham um `<video class="work__preview">` mudo em loop.
-  Em qualquer aparelho toca o card na faixa central da tela (IntersectionObserver, `rootMargin -30%`); com mouse (`hover: hover`), também no `mouseenter`.
+  Com mouse (`hover: hover` e `pointer: fine`), toca só no `mouseenter`; no toque, toca o card na faixa central da tela (IntersectionObserver, `rootMargin -30%`).
   Classe `.is-live` faz o fade. Ignora `prefers-reduced-motion` e `saveData` (pedido do cliente), tenta de novo a cada toque
   (iPhone em economia de bateria) e para tudo ao clicar num card ou com qualquer `<dialog>` aberto.
 - **Revelação na rolagem** (`revelar`): títulos de seção, showreel, cards, trabalhos e blocos do rodapé ganham `.rv`; um IntersectionObserver

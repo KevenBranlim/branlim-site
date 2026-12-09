@@ -121,8 +121,8 @@ const CONFIG = {
     itens.forEach(el => { el.classList.add('rv'); io.observe(el); });
   })();
 
-  // Trabalhos: prévia rodando. Em qualquer aparelho, roda o card que passa pela faixa do meio da tela
-  // ao rolar; no PC, passar o mouse também roda. Roda mesmo com "Reduzir movimento" ou economia de dados
+  // Trabalhos: prévia rodando. No PC, ao passar o mouse; no celular, o card que passa pela faixa do meio
+  // da tela ao rolar. Roda mesmo com "Reduzir movimento" ou economia de dados
   // (são clipes curtos, sem som). Se o navegador barrar (iPhone em economia de bateria), tenta de novo no próximo toque.
   (function workPreviews(){
     const cards = [...document.querySelectorAll('.work[data-preview]')];
@@ -145,13 +145,14 @@ const CONFIG = {
     const stop = card => { if (querRodar(card)) return; card.classList.remove('is-live'); if (card._v) card._v.pause(); };
     const pararTodos = () => cards.forEach(c => { c.classList.remove('is-live'); if (c._v) c._v.pause(); });
 
-    if ('IntersectionObserver' in window) {
+    const comMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!comMouse && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver(es => es.forEach(e => {
         if (e.isIntersecting) { noMeio.add(e.target); play(e.target); } else { noMeio.delete(e.target); stop(e.target); }
       }), { rootMargin: '-30% 0px -30% 0px' });
       cards.forEach(c => io.observe(c));
     }
-    if (matchMedia('(hover: hover)').matches) {
+    if (comMouse) {
       cards.forEach(c => {
         c.addEventListener('mouseenter', () => { mouse.add(c); play(c); });
         c.addEventListener('mouseleave', () => { mouse.delete(c); stop(c); });
