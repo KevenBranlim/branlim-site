@@ -134,19 +134,33 @@ const CONFIG = {
     }
   })();
 
-  // Orçamento em janela: todo link com data-orcamento abre a janela (sem JavaScript, o link abre o WhatsApp)
-  (function budgetDialog(){
-    const dlg = $('#orcamento'), form = $('#form');
-    if (!dlg || typeof dlg.showModal !== 'function') return;
-    const abrir = () => {
-      $('#form-note').textContent = 'Seu pedido abre direto no meu WhatsApp.';
-      dlg.showModal();
-      if (matchMedia('(pointer: fine)').matches) form.nome.focus();   // no celular não abre o teclado sozinho
-    };
-    document.querySelectorAll('[data-orcamento]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); abrir(); }));
-    dlg.querySelector('.orc__close').addEventListener('click', () => dlg.close());
-    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });   // clique fora fecha
+  // Janelas (orçamento e FAQ): todo link com data-abre="<id da janela>" abre a janela
+  // (sem JavaScript, o link abre o WhatsApp direto)
+  (function dialogs(){
+    document.querySelectorAll('dialog.orc').forEach(dlg => {
+      if (typeof dlg.showModal !== 'function') return;
+      const form = dlg.querySelector('form'), note = dlg.querySelector('.form__note'), texto = note.textContent;
+      const abrir = () => {
+        note.textContent = texto;
+        dlg.showModal();
+        if (matchMedia('(pointer: fine)').matches) form.nome.focus();   // no celular não abre o teclado sozinho
+      };
+      document.querySelectorAll('[data-abre="' + dlg.id + '"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); abrir(); }));
+      dlg.querySelector('.orc__close').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });   // clique fora fecha
+    });
   })();
+
+  // FAQ → dúvida pronta no WhatsApp
+  $('#faq-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, note = $('#faq-note');
+    if (!f.nome.value.trim()) { f.nome.focus(); note.textContent = 'Preencha seu nome para continuar.'; return; }
+    if (!f.duvida.value.trim()) { f.duvida.focus(); note.textContent = 'Escreva sua dúvida para continuar.'; return; }
+    const texto = `Olá, Branlim! Tenho uma dúvida.\n\nNome: ${f.nome.value.trim()}\n\n${f.duvida.value.trim()}`;
+    window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+    note.textContent = 'Abrindo o WhatsApp…';
+  });
 
   // Máscara simples para o telefone
   $('#f-whats').addEventListener('input', e => {

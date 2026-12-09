@@ -27,9 +27,13 @@ Contexto para o Claude retomar o trabalho neste repositório sem precisar do his
 - Texto na **primeira pessoa** ("O que eu filmo", "eu respondo com uma proposta"). Não volte para "a gente".
 - Contatos (bloco `CONFIG` em `main.js`, repetidos no HTML como fallback): cidade Estreito/MA,
   WhatsApp `5599991540347` / (99) 99154-0347, Instagram `branlimm`. O e-mail público está no `CONFIG`.
-- **Janela de orçamento** (09/12/2026): todo link com `data-orcamento` (menu, botão do topo, "Quero o meu aqui") abre o `<dialog id="orcamento">`,
+- **Janelas** usam `data-abre="<id>"`. **Orçamento** (09/12/2026): links com `data-abre="orcamento"` (menu, botão do topo, "Quero o meu aqui") abrem o `<dialog id="orcamento">`,
   onde mora o `<form id="form">`. O `href` desses links é o wa.me (funciona sem JavaScript). No celular a janela abre como gaveta de baixo.
-- **Topo no celular**: texto e botões centralizados (botões empilhados com a mesma largura).
+- **FAQ** (09/12/2026): botão "FAQ · Tirar dúvidas" no fim da página (`.footer__faq`, antes da logo do rodapé) abre o `<dialog id="faq">`
+  com nome + dúvida; envia para o WhatsApp como "Olá, Branlim! Tenho uma dúvida." Não há perguntas e respostas prontas:
+  se o cliente mandar uma lista, dá para pôr um acordeão (`<details>`) acima do formulário. Não invente respostas sobre preço, prazo ou região.
+- **Topo**: só slogan e botões (a linha "Produtora audiovisual · Estreito/MA" foi tirada em 09/12/2026, para ficar clean).
+  No celular, texto e botões centralizados (botões empilhados com a mesma largura).
 - O formulário não tem backend: abre o WhatsApp com a mensagem "Olá, Branlim! Quero um orçamento." e os dados preenchidos.
 - A logo é o SVG vetorizado do PNG enviado pelo cliente (BRANLIM FILMS ™, horizontal, sombra cinza no "A").
 - Showreel: YouTube `AU0lhWTPHEs` (`CONFIG.showreel`), capa `maxresdefault.jpg` em `.player__cover` no `index.html`.

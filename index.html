@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=2026120909">
+<link rel="stylesheet" href="assets/css/style.css?v=2026120910">
 </head>
 <body>
 
@@ -31,16 +31,15 @@
     <div class="nav__links mono">
       <a href="#servicos">Serviços</a>
       <a href="#trabalhos">Trabalhos</a>
-      <a class="nav__cta" href="https://wa.me/5599991540347" data-orcamento>Orçamento</a>
+      <a class="nav__cta" href="https://wa.me/5599991540347" data-abre="orcamento">Orçamento</a>
     </div>
   </nav>
   <div class="rule" aria-hidden="true"></div>
 
   <div class="hero__body">
-    <span class="eyebrow mono"><span class="dot" aria-hidden="true"></span><span>Produtora audiovisual · <span data-cfg="cidade">Estreito/MA</span></span></span>
     <h1><em>Transformo sua história em algo que</em> o tempo não apaga.</h1>
     <div class="hero__ctas">
-      <a class="btn btn--primary" href="https://wa.me/5599991540347" data-orcamento>Pedir orçamento</a>
+      <a class="btn btn--primary" href="https://wa.me/5599991540347" data-abre="orcamento">Pedir orçamento</a>
       <a class="btn btn--ghost" href="#showreel"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5 L12 7 L3 12.5 Z" fill="currentColor"/></svg>Ver showreel</a>
     </div>
   </div>
@@ -103,7 +102,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 id="t-trabalhos" class="h2">Trabalhos</h2>
-      <a class="works__more mono" href="https://wa.me/5599991540347" data-orcamento>Quero o meu aqui →</a>
+      <a class="works__more mono" href="https://wa.me/5599991540347" data-abre="orcamento">Quero o meu aqui →</a>
     </div>
     <div class="grid">
       <a class="work" href="https://youtu.be/P6vm5vVWFes" data-preview="assets/video/previa/jhenyfer.mp4" data-video="https://youtu.be/P6vm5vVWFes" target="_blank" rel="noopener" aria-label="Assistir: Jhenyfer Morais — Fashion Film">
@@ -167,6 +166,10 @@
 <!-- RODAPÉ -->
 <footer class="footer">
   <div class="wrap">
+    <div class="footer__faq">
+      <p class="footer__faq-t">Ficou com alguma <strong>dúvida?</strong></p>
+      <a class="footer__faq-btn mono" href="https://wa.me/5599991540347" data-abre="faq">FAQ · Tirar dúvidas</a>
+    </div>
     <img class="footer__logo" src="assets/img/logo.svg" alt="BRANLIM Films" width="1652" height="167" loading="lazy">
     <div class="footer__channels mono">
       <a id="lnk-whats" href="https://wa.me/5599991540347" target="_blank" rel="noopener">WhatsApp · <span data-cfg="whatsappTexto">(99) 99154-0347</span></a>
@@ -182,7 +185,7 @@
 </footer>
 
 <!-- Janela de vídeo dos trabalhos -->
-<!-- Janela de orçamento: todo link com data-orcamento abre esta janela -->
+<!-- Janela de orçamento: todo link com data-abre="orcamento" abre esta janela -->
 <dialog class="orc" id="orcamento" aria-labelledby="t-orc">
   <div class="orc__box">
     <button class="orc__close" type="button" aria-label="Fechar">✕</button>
@@ -208,11 +211,29 @@
   </div>
 </dialog>
 
+<!-- Janela de dúvidas (FAQ): aberta pelo botão do rodapé; a dúvida vai pronta para o WhatsApp -->
+<dialog class="orc" id="faq" aria-labelledby="t-faq">
+  <div class="orc__box">
+    <button class="orc__close" type="button" aria-label="Fechar">✕</button>
+    <div class="orc__head">
+      <span class="orc__kicker mono">FAQ · Dúvidas</span>
+      <h2 id="t-faq" class="orc__title"><em>Ficou com alguma</em> dúvida?</h2>
+      <p class="orc__lead">Escreve aqui sobre o serviço, valores, datas ou como funciona. Eu respondo no WhatsApp.</p>
+    </div>
+    <form class="form" id="faq-form" novalidate>
+      <div class="field"><label for="q-nome">Nome</label><input id="q-nome" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required></div>
+      <div class="field"><label for="q-duvida">Sua dúvida</label><textarea id="q-duvida" name="duvida" rows="5" placeholder="Ex.: você filma fora de Estreito? Quanto tempo leva para entregar?" required></textarea></div>
+      <button class="btn btn--primary" type="submit">Enviar minha dúvida</button>
+      <p class="form__note" id="faq-note">Sua dúvida abre direto no meu WhatsApp.</p>
+    </form>
+  </div>
+</dialog>
+
 <dialog class="lightbox" id="lightbox" aria-label="Vídeo">
   <button class="lightbox__close" type="button" aria-label="Fechar vídeo">✕</button>
   <div class="lightbox__frame" id="lightbox-frame"></div>
 </dialog>
 
-<script src="assets/js/main.js?v=2026120909" defer></script>
+<script src="assets/js/main.js?v=2026120910" defer></script>
 </body>
 </html>
