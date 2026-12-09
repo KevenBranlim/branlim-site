@@ -134,6 +134,24 @@ const CONFIG = {
     }
   })();
 
+  // Orçamento em janela: leva o formulário do Contato para dentro da janela e devolve ao fechar
+  (function budgetDialog(){
+    const dlg = $('#orcamento'), form = $('#form');
+    if (!dlg || typeof dlg.showModal !== 'function') return;   // navegador antigo: o link rola até o Contato
+    const lugar = document.createComment('lugar do formulário');
+    form.parentNode.insertBefore(lugar, form);
+    const abrir = () => {
+      $('#form-note').textContent = 'Seu pedido abre direto no meu WhatsApp.';
+      dlg.querySelector('.orc__slot').appendChild(form);
+      dlg.showModal();
+      if (matchMedia('(pointer: fine)').matches) form.nome.focus();   // no celular não abre o teclado sozinho
+    };
+    document.querySelectorAll('a[href="#contato"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); abrir(); }));
+    dlg.querySelector('.orc__close').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });   // clique fora fecha
+    dlg.addEventListener('close', () => lugar.parentNode.insertBefore(form, lugar.nextSibling));
+  })();
+
   // Máscara simples para o telefone
   $('#f-whats').addEventListener('input', e => {
     const d = e.target.value.replace(/\D/g, '').slice(0, 11);

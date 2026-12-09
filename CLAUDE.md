@@ -26,6 +26,8 @@ Contexto para o Claude retomar o trabalho neste repositório sem precisar do his
 - Texto na **primeira pessoa** ("O que eu filmo", "eu respondo com uma proposta"). Não volte para "a gente".
 - Contatos (bloco `CONFIG` em `main.js`, repetidos no HTML como fallback): cidade Estreito/MA,
   WhatsApp `5599991540347` / (99) 99154-0347, Instagram `branlimm`. O e-mail público está no `CONFIG`.
+- **Janela de orçamento** (09/12/2026): todo link `href="#contato"` (menu, hero, "Quero o meu aqui") abre o `<dialog id="orcamento">`.
+  O mesmo `<form id="form">` do Contato é movido para dentro da janela e volta ao fechar (sem formulário duplicado). No celular abre como gaveta de baixo.
 - O formulário não tem backend: abre o WhatsApp com a mensagem "Olá, Branlim! Quero um orçamento." e os dados preenchidos.
 - A logo é o SVG vetorizado do PNG enviado pelo cliente (BRANLIM FILMS ™, horizontal, sombra cinza no "A").
 - Showreel: YouTube `AU0lhWTPHEs` (`CONFIG.showreel`), capa `maxresdefault.jpg` em `.player__cover` no `index.html`.
@@ -38,8 +40,9 @@ Contexto para o Claude retomar o trabalho neste repositório sem precisar do his
   Original de 380 MB comprimido com ffmpeg: `-an -c:v libx264 -preset slow -crf 26 -maxrate 3500k -bufsize 7000k -g 48 -movflags +faststart`
   (720p: `-vf scale=1280:720 -crf 26 -maxrate 2000k`). Se ele mandar um vídeo novo, repita e mantenha cada arquivo bem abaixo de 100 MB (limite do GitHub).
 
-- **Degradês entre seções** (09/12/2026): `<div class="fade fade--A-B">` entre as seções (220px; 140px no celular), com paradas
-  intermediárias para não formar faixas. O hero termina no #070809 exato e o `.grain` some no fim (mask) para não marcar linha.
+- **Degradês entre seções** (09/12/2026): `<div class="fade fade--A-B">` entre as seções (260px; 170px no celular).
+  As 25 paradas de cada degradê foram calculadas em OKLab com curva smootherstep (script Python, não à mão) e há um grão
+  SVG fininho (`.fade::after`, opacidade .07) por cima para sumir com as faixas. Se mudar alguma cor, gere as paradas de novo. O hero termina no #070809 exato e o `.grain` some no fim (mask) para não marcar linha.
 - **Prévia nos Trabalhos** (09/12/2026): cada `.work` tem `data-preview="assets/video/previa/<nome>.mp4"` (3–8 s, sem som, ~100–600 KB).
   PC: roda ao passar o mouse. Celular: roda o card que passa pela faixa do meio da tela (IntersectionObserver, rootMargin -30%).
   Os clipes foram recortados da montagem do topo (verticais = painel esquerdo das telas divididas, `crop=608:1080:8:0`).

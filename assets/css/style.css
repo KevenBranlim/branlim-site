@@ -62,13 +62,15 @@ a{color:var(--ceu)} a:hover{color:var(--gelo)}
 .rec::before{content:"";width:7px;height:7px;border-radius:50%;background:#E5484D;animation:blink 1.2s steps(2,start) infinite}
 @keyframes blink{to{visibility:hidden}}
 
-/* DEGRADÊS ENTRE SEÇÕES (curva suave para não formar faixas) */
-.fade{height:220px;margin:-1px 0;position:relative}
-.fade--preto-papel{background:linear-gradient(180deg,#070809 0%,#0E0F10 12%,#2A2926 30%,#6E6A62 50%,#B7B1A4 70%,#E2DCCD 88%,#F3EDDD 100%)}
-.fade--papel-preto{background:linear-gradient(180deg,#F3EDDD 0%,#E2DCCD 12%,#B7B1A4 30%,#6E6A62 50%,#2A2926 70%,#0E0F10 88%,#070809 100%)}
-.fade--preto-noite{background:linear-gradient(180deg,#0C1620 0%,#0F1D2B 35%,#132A3E 70%,#16324B 100%)}
-.fade--noite-areia{background:linear-gradient(180deg,#16324B 0%,#1E3A52 12%,#3D5366 30%,#7A8288 50%,#B1B0A8 70%,#D6CFBF 88%,#E4DBCA 100%)}
-.fade--areia-preto{background:linear-gradient(180deg,#E4DBCA 0%,#D2C9B9 12%,#A49D91 30%,#625E57 50%,#27262A 70%,#0D0E0F 88%,#070809 100%)}
+/* DEGRADÊS ENTRE SEÇÕES: 25 paradas calculadas em OKLab com curva suave (gerado por script; ver CLAUDE.md) */
+.fade{height:260px;margin:-1px 0;position:relative}
+/* grão fininho por cima: quebra as faixas (banding) do degradê */
+.fade::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.07;pointer-events:none}
+.fade--preto-papel{background:linear-gradient(180deg,#070809 0.0%,#090A0B 4.17%,#0B0C0D 8.33%,#0E0F10 12.5%,#131414 16.67%,#191A1A 20.83%,#212121 25.0%,#2A2A29 29.17%,#353533 33.33%,#42423F 37.5%,#50504C 41.67%,#605F5A 45.83%,#706F68 50.0%,#817F77 54.17%,#928F87 58.33%,#A29F95 62.5%,#B2AEA3 66.67%,#C0BCB0 70.83%,#CDC8BB 75.0%,#D7D2C4 79.17%,#E0DBCC 83.33%,#E7E1D2 87.5%,#ECE6D7 91.67%,#F0EADA 95.83%,#F3EDDD 100.0%)}
+.fade--papel-preto{background:linear-gradient(180deg,#F3EDDD 0.0%,#F0EADA 4.17%,#ECE6D7 8.33%,#E7E1D2 12.5%,#E0DBCC 16.67%,#D7D2C4 20.83%,#CDC8BB 25.0%,#C0BCB0 29.17%,#B2AEA3 33.33%,#A29F95 37.5%,#928F87 41.67%,#817F77 45.83%,#706F68 50.0%,#605F5A 54.17%,#50504C 58.33%,#42423F 62.5%,#353533 66.67%,#2A2A29 70.83%,#212121 75.0%,#191A1A 79.17%,#131414 83.33%,#0E0F10 87.5%,#0B0C0D 91.67%,#090A0B 95.83%,#070809 100.0%)}
+.fade--preto-noite{background:linear-gradient(180deg,#0C1620 0.0%,#0C1620 4.17%,#0C1721 8.33%,#0C1722 12.5%,#0D1823 16.67%,#0D1924 20.83%,#0E1A26 25.0%,#0E1B28 29.17%,#0F1C2A 33.33%,#0F1E2C 37.5%,#10202F 41.67%,#112232 45.83%,#112435 50.0%,#122638 54.17%,#13273B 58.33%,#13293E 62.5%,#142B40 66.67%,#142D43 70.83%,#152E45 75.0%,#152F46 79.17%,#153048 83.33%,#163149 87.5%,#16314A 91.67%,#16324B 95.83%,#16324B 100.0%)}
+.fade--noite-areia{background:linear-gradient(180deg,#16324B 0.0%,#18344C 4.17%,#1B364E 8.33%,#1E3950 12.5%,#233C53 16.67%,#294157 20.83%,#31485C 25.0%,#3A4F62 29.17%,#445869 33.33%,#4F6170 37.5%,#5C6C78 41.67%,#6A7781 45.83%,#788289 50.0%,#868E92 54.17%,#949A9B 58.33%,#A2A5A3 62.5%,#AEAFAB 66.67%,#BAB9B2 70.83%,#C4C1B8 75.0%,#CDC9BD 79.17%,#D5CEC1 83.33%,#DAD3C4 87.5%,#DED6C7 91.67%,#E2D9C9 95.83%,#E4DBCA 100.0%)}
+.fade--areia-preto{background:linear-gradient(180deg,#E4DBCA 0.0%,#E1D8C8 4.17%,#DED5C4 8.33%,#D9D0C0 12.5%,#D2CABB 16.67%,#CAC2B4 20.83%,#C0B9AB 25.0%,#B4AEA1 29.17%,#A7A195 33.33%,#999389 37.5%,#89857C 41.67%,#7A766E 45.83%,#6A6760 50.0%,#5B5853 54.17%,#4C4A46 58.33%,#3F3D3A 62.5%,#323230 66.67%,#282827 70.83%,#1F1F1F 75.0%,#181818 79.17%,#121313 83.33%,#0E0F0F 87.5%,#0B0C0D 91.67%,#090A0B 95.83%,#070809 100.0%)}
 
 /* SHOWREEL */
 .light{background:var(--papel);color:var(--noite)}
@@ -172,6 +174,23 @@ a{color:var(--ceu)} a:hover{color:var(--gelo)}
 .footer__bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;border-top:1px solid rgba(228,219,202,.16);padding-top:24px;font-size:12px}
 .footer__bar a{color:var(--cinza)}
 
+/* JANELA DE ORÇAMENTO */
+html:has(dialog[open]){overflow:hidden}
+.orc{width:min(560px,calc(100vw - 32px));max-width:none;max-height:calc(100svh - 32px);padding:0;border:0;border-radius:16px;background:var(--papel-2);color:var(--noite);box-shadow:0 40px 120px rgba(0,0,0,.55);overflow:hidden}
+.orc::backdrop{background:rgba(7,8,9,.78);backdrop-filter:blur(8px)}
+.orc[open]{animation:orc-in .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes orc-in{from{opacity:0;transform:translateY(24px) scale(.98)}}
+@keyframes orc-up{from{transform:translateY(100%)}}
+.orc__box{position:relative;max-height:calc(100svh - 32px);overflow-y:auto;overscroll-behavior:contain;padding:36px 36px 28px}
+.orc__head{display:flex;flex-direction:column;gap:12px;margin-bottom:24px;padding-right:44px}
+.orc__kicker{font-size:11px;color:var(--royal)}
+.orc__title{margin:0;font-size:clamp(1.7rem,4vw,2.2rem);font-weight:800;line-height:1.08;letter-spacing:-.035em}
+.orc__title em{font-style:normal;font-weight:200}
+.orc__lead{margin:0;font-weight:300;line-height:1.6;color:var(--tinta)}
+.orc__close{position:absolute;right:20px;top:20px;width:44px;height:44px;border-radius:50%;border:1px solid var(--borda);background:transparent;color:var(--noite);font-size:16px;cursor:pointer;transition:background .2s}
+.orc__close:hover{background:var(--areia)}
+.orc .form{padding:0;background:none;box-shadow:none;border-radius:0;flex:none}
+
 /* JANELA DE VÍDEO */
 .lightbox{width:min(1200px,92vw);max-width:none;max-height:none;padding:0;border:0;background:transparent;overflow:visible}
 .lightbox::backdrop{background:rgba(7,8,9,.94);backdrop-filter:blur(6px)}
@@ -191,12 +210,21 @@ a{color:var(--ceu)} a:hover{color:var(--gelo)}
   .hero__crew{display:none}
   .hero h1{font-size:clamp(1.9rem,8.6vw,2.6rem)}
   .hero__bg::after{background:linear-gradient(180deg,rgba(7,8,9,.8) 0%,rgba(12,22,32,.55) 40%,rgba(7,8,9,.94) 92%,#070809 100%)}
-  .fade{height:140px}
+  .fade{height:170px}
   .showreel{padding:24px 16px 64px} .services{padding:24px 16px 80px}
   .works,.process,.contact{padding:32px 16px 80px}
   .play{width:80px;height:80px} .play svg{width:28px;height:28px}
   .player__label{bottom:24px;font-size:10px} .player__label--l{left:16px} .player__label--r{right:16px}
   .form{padding:24px}
+  .orc{width:100vw;max-height:94svh;margin:auto 0 0;border-radius:18px 18px 0 0}
+  .orc[open]{animation:orc-up .35s cubic-bezier(.2,.8,.2,1)}
+  .orc__box{max-height:94svh;padding:24px 20px 20px}
+  .orc__head{gap:8px;margin-bottom:16px}
+  .orc__title{font-size:1.55rem}
+  .orc__lead{font-size:.95rem}
+  .orc .form{gap:14px}
+  .orc .field input,.orc .field select{height:48px}
+  .orc .field textarea{height:84px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

@@ -62,6 +62,8 @@ Os mesmos valores também estão escritos no HTML como fallback sem JavaScript.
 
 ## Comportamentos (`main.js`)
 
+- **Janela de orçamento** (`budgetDialog`): links `#contato` abrem `#orcamento` (`<dialog>`); o `#form` é movido para `.orc__slot`
+  e devolvido ao lugar original (marcado por um comentário) no evento `close`. Sem suporte a `<dialog>`, o link rola até o Contato.
 - **Prévia dos trabalhos** (`workPreviews`): cards com `data-preview` ganham um `<video class="work__preview">` mudo em loop.
   Com mouse (`hover: hover`), toca no `mouseenter`; no toque, toca o card na faixa central da tela. Classe `.is-live` faz o fade.
 - **Vídeo de fundo do hero** (`heroVideo`): escolhe `CONFIG.videoTopoCelular` (≤900px) ou `CONFIG.videoTopo`,

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=2026120907">
+<link rel="stylesheet" href="assets/css/style.css?v=2026120908">
 </head>
 <body>
 
@@ -201,7 +201,7 @@
       </div>
       <div class="field"><label for="f-msg">Mensagem</label><textarea id="f-msg" name="msg" rows="4" placeholder="Conte um pouco sobre o projeto, data e local"></textarea></div>
       <button class="btn btn--primary" type="submit">Enviar pedido de orçamento</button>
-      <p class="form__note" id="form-note">Seu pedido abre direto no nosso WhatsApp.</p>
+      <p class="form__note" id="form-note">Seu pedido abre direto no meu WhatsApp.</p>
     </form>
   </div>
 </section>
@@ -221,11 +221,24 @@
 </footer>
 
 <!-- Janela de vídeo dos trabalhos -->
+<!-- Janela de orçamento: os botões "Orçamento" abrem esta janela e o formulário do Contato é levado para dentro dela -->
+<dialog class="orc" id="orcamento" aria-labelledby="t-orc">
+  <div class="orc__box">
+    <button class="orc__close" type="button" aria-label="Fechar">✕</button>
+    <div class="orc__head">
+      <span class="orc__kicker mono">Orçamento</span>
+      <h2 id="t-orc" class="orc__title"><em>Vamos filmar</em> a sua próxima história.</h2>
+      <p class="orc__lead">Preencha rapidinho e eu respondo no WhatsApp com uma proposta.</p>
+    </div>
+    <div class="orc__slot"></div>
+  </div>
+</dialog>
+
 <dialog class="lightbox" id="lightbox" aria-label="Vídeo">
   <button class="lightbox__close" type="button" aria-label="Fechar vídeo">✕</button>
   <div class="lightbox__frame" id="lightbox-frame"></div>
 </dialog>
 
-<script src="assets/js/main.js?v=2026120907" defer></script>
+<script src="assets/js/main.js?v=2026120908" defer></script>
 </body>
 </html>
