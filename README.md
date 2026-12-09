@@ -3,7 +3,7 @@
 Landing page da BRANLIM Films, produtora audiovisual em Estreito/MA.
 *Transformo sua história em algo que o tempo não apaga.*
 
-Site estático: HTML + CSS + JavaScript puro. Fonte Poppins (100–900, Google Fonts). Sem framework, sem build, sem dependências.
+Site estático: HTML + CSS + JavaScript puro. Fonte Poppins (200–800, hospedada em `assets/fonts`). Sem framework, sem build, sem dependências.
 
 ## Estrutura
 
@@ -84,7 +84,7 @@ Os mesmos valores também estão escritos no HTML como fallback sem JavaScript.
 
 - **Cores** (`:root` em `style.css`, paleta mesclada): `--preto #070809` (Authentic Black), `--noite #16324B` (Navy),
   `--royal #2C5A82`, `--ceu`/`--areia #E4DBCA` (Crispy Ivory), `--gelo`/`--papel #F3EDDD` (Butter), `--papel-2 #FBF8F0`.
-- **Fonte**: Poppins (100–900), via Google Fonts. `--mono` também aponta para ela (rótulos em maiúsculas espaçadas).
+- **Fonte**: Poppins, pesos 200–800, arquivos `.woff2` (só latim) em `assets/fonts` com `@font-face` no topo do `style.css`; 200, 500 e 800 têm `preload` no `<head>`. Peso novo: baixe o `.woff2` latin do Google Fonts e acrescente um `@font-face`. `--mono` também aponta para ela (rótulos em maiúsculas espaçadas).
 - **Layout**: responsivo com `clamp()`, grid `auto-fit` e `flex-wrap`; breakpoint em 640px.
 
 ## Pendências de conteúdo

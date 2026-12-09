@@ -127,7 +127,7 @@ O cliente manda: link, cliente, projeto e categoria. Título do card = `Cliente 
   `--ceu`/`--areia #E4DBCA`, `--gelo`/`--papel #F3EDDD`, `--papel-2 #FBF8F0`.
   Seções: hero, Trabalhos e rodapé em preto; Showreel e Serviços em Butter. Navy no cartão escuro, no botão do formulário e no brilho do topo.
 - Botão principal: Butter com texto Navy (no formulário, invertido: Navy com texto Butter).
-- Fonte: **só Poppins**, pesos 100 a 900, via Google Fonts (`--sans` e `--mono` apontam para ela; rótulos em maiúsculas espaçadas, peso 500).
+- Fonte: **só Poppins**, pesos 200 a 800, **hospedada no próprio site** em `assets/fonts` desde 09/12/2026, para carregar mais rápido (sem Google Fonts; `--sans` e `--mono` apontam para ela; rótulos em maiúsculas espaçadas, peso 500).
 - Título do hero: `<em>` fino (200, em bloco) + parte final em 800. `clamp(2.3rem,5.6vw,5.4rem)`, `max-width:17ch`;
   no celular `clamp(1.9rem,8.6vw,2.6rem)`. Fica em 3 linhas no desktop e no celular. Se o slogan mudar, ajuste e confira por screenshot.
   O título do Contato usa o mesmo truque (`<em>Vamos filmar</em>`).
