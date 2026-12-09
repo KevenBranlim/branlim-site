@@ -98,9 +98,13 @@ O cliente manda: link, cliente, projeto e categoria. Título do card = `Cliente 
 
 ## Visual (não quebrar)
 
-- Paleta **Navy #16324B + Butter #F3EDDD** (escolhida pelo cliente em 09/12/2026). Em `:root`: `--noite #16324B`, `--noite-2 #11293F`, `--royal #2C5A82`, `--ceu #E6D3A3`, `--gelo`/`--papel #F3EDDD`, `--papel-2 #FBF8F0`, `--areia #EBE2CA`.
+- Paleta **mesclada** (09/12/2026): Navy #16324B + Butter #F3EDDD + Crispy Ivory #E4DBCA + Authentic Black #070809.
+  Em `:root`: `--preto #070809`, `--preto-2 #0C1620`, `--noite #16324B`, `--noite-2 #11293F`, `--royal #2C5A82`,
+  `--ceu`/`--areia #E4DBCA`, `--gelo`/`--papel #F3EDDD`, `--papel-2 #FBF8F0`.
+  Seções: hero, Trabalhos e rodapé em preto; Showreel e Serviços em Butter; Processo em Navy; Contato em Ivory.
 - Botão principal: Butter com texto Navy (no formulário, invertido: Navy com texto Butter).
-- Fontes: Outfit (texto) e IBM Plex Mono (rótulos), via Google Fonts.
-- Título do hero: `clamp(2.4rem,6vw,5.75rem)`, `max-width:17ch`, `text-wrap:balance`. Fica em 3 linhas no desktop e no celular.
-  Se o slogan mudar de tamanho, ajuste e confira por screenshot.
+- Fonte: **só Poppins**, pesos 100 a 900, via Google Fonts (`--sans` e `--mono` apontam para ela; rótulos em maiúsculas espaçadas, peso 500).
+- Título do hero: `<em>` fino (200, em bloco) + parte final em 800. `clamp(2.3rem,5.6vw,5.4rem)`, `max-width:17ch`;
+  no celular `clamp(1.9rem,8.6vw,2.6rem)`. Fica em 3 linhas no desktop e no celular. Se o slogan mudar, ajuste e confira por screenshot.
+  O título do Contato usa o mesmo truque (`<em>Vamos filmar</em>`).
 - Breakpoint de celular: 640px (no menu ficam só a logo e o botão "Orçamento").

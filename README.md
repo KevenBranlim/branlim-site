@@ -3,7 +3,7 @@
 Landing page da BRANLIM Films, produtora audiovisual em Estreito/MA.
 *Transformo sua história em algo que o tempo não apaga.*
 
-Site estático: HTML + CSS + JavaScript puro. Sem framework, sem build, sem dependências.
+Site estático: HTML + CSS + JavaScript puro. Fonte Poppins (100–900, Google Fonts). Sem framework, sem build, sem dependências.
 
 ## Estrutura
 
