@@ -13,7 +13,8 @@ Site estático: HTML + CSS + JavaScript puro. Fonte Poppins (100–900, Google F
 ├── assets/
 │   ├── css/style.css       # Estilos (variáveis de cor em :root)
 │   ├── js/main.js          # CONFIG + comportamentos
-│   └── img/logo.svg        # Logo vetorial (logo.png: versão transparente)
+│   ├── img/logo.svg        # Logo vetorial (logo.png: versão transparente)
+│   └── video/              # Vídeo de fundo do hero (1080p e 720p, H.264 sem áudio)
 ├── .nojekyll               # Desliga o Jekyll no GitHub Pages
 └── README.md
 ```
@@ -53,19 +54,17 @@ visitantes recebam a versão nova na hora, sem ficar com a antiga guardada.
 | `instagram`     | Usuário sem `@`                                                     |
 | `showreel`      | URL do YouTube, Vimeo ou `.mp4`; vazio mostra "Showreel em breve"   |
 | `corDestaque`   | Sobrescreve a variável CSS `--accent`                               |
-| `previa`        | Trechos no fundo do hero: `{ video, inicio }` (link YouTube igual ao `data-video` de um card, ou `.mp4`; `inicio` em segundos) |
-| `previaSegundos`| Duração de cada trecho do hero (padrão 8)                           |
+| `videoTopo`     | Vídeo de fundo do hero no PC (`.mp4`)                               |
+| `videoTopoCelular` | Versão menor do vídeo de fundo para telas até 900px              |
 
 Elementos com `data-cfg="chave"` recebem o valor correspondente do `CONFIG`.
 Os mesmos valores também estão escritos no HTML como fallback sem JavaScript.
 
 ## Comportamentos (`main.js`)
 
-- **Prévia no hero** (`heroPreview`): sem foto de capa (pedido do cliente): fundo azul e um único `YT.Player` mudo
-  (`youtube-nocookie`, `controls=0`) em `.hero__clip`, que troca de vídeo com `loadVideoById` a cada `previaSegundos`.
-  O vídeo só aparece (fade) depois do estado `PLAYING`; se o YouTube falhar, fica o fundo azul. Pausa fora da tela,
-  com a aba oculta e com o lightbox aberto. Com `prefers-reduced-motion` ou economia de dados, só o fundo azul.
-  O botão `#hero-now` abre o card correspondente no lightbox.
+- **Vídeo de fundo do hero** (`heroVideo`): escolhe `CONFIG.videoTopoCelular` (≤900px) ou `CONFIG.videoTopo`,
+  toca mudo em loop e só aparece (fade) no evento `playing`. Pausa fora da tela, com a aba oculta e com o lightbox aberto.
+  Com `prefers-reduced-motion` ou economia de dados, não carrega o vídeo.
 
 - **Timecode REC** no hero, a 24 fps (desligado com `prefers-reduced-motion`).
 - **Showreel**: capa = `img.player__cover` no HTML (miniatura do YouTube); converte links do YouTube/Vimeo em `iframe` embed, ou cria `<video>` para arquivos.
