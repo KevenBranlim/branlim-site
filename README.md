@@ -53,11 +53,19 @@ visitantes recebam a versão nova na hora, sem ficar com a antiga guardada.
 | `instagram`     | Usuário sem `@`                                                     |
 | `showreel`      | URL do YouTube, Vimeo ou `.mp4`; vazio mostra "Showreel em breve"   |
 | `corDestaque`   | Sobrescreve a variável CSS `--accent`                               |
+| `previa`        | Trechos no fundo do hero: `{ video, inicio }` (link YouTube igual ao `data-video` de um card, ou `.mp4`; `inicio` em segundos) |
+| `previaSegundos`| Duração de cada trecho do hero (padrão 8)                           |
 
 Elementos com `data-cfg="chave"` recebem o valor correspondente do `CONFIG`.
 Os mesmos valores também estão escritos no HTML como fallback sem JavaScript.
 
 ## Comportamentos (`main.js`)
+
+- **Prévia no hero** (`heroPreview`): monta `.hero__shot` (capas com Ken Burns) e um único `YT.Player` mudo
+  (`youtube-nocookie`, `controls=0`) em `.hero__clip`, que troca de vídeo com `loadVideoById` a cada `previaSegundos`.
+  O vídeo só aparece depois do estado `PLAYING`; se o YouTube falhar, ficam as capas. Pausa fora da tela,
+  com a aba oculta e com o lightbox aberto. Com `prefers-reduced-motion` ou economia de dados, só a capa.
+  O botão `#hero-now` abre o card correspondente no lightbox.
 
 - **Timecode REC** no hero, a 24 fps (desligado com `prefers-reduced-motion`).
 - **Showreel**: capa = `img.player__cover` no HTML (miniatura do YouTube); converte links do YouTube/Vimeo em `iframe` embed, ou cria `<video>` para arquivos.

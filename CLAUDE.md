@@ -18,7 +18,7 @@ Contexto para o Claude retomar o trabalho neste repositório sem precisar do his
   Para testar um encurtador, use Playwright com `devices['iPhone 13']` num contexto novo e espere ~10 s: o curl não mostra essas páginas.
 - É um site estático, sem build: `index.html` + `assets/css/style.css` + `assets/js/main.js` + `assets/img/logo.svg` (e `logo.png`).
 - `README.md` é a documentação técnica para programadores. Mantenha atualizado quando a estrutura mudar.
-- Seções: hero (slogan), Showreel, Serviços ("O que eu filmo"), Trabalhos, Processo, Contato, Rodapé.
+- Seções: hero (slogan + prévia em vídeo no fundo), Showreel, Serviços ("O que eu filmo"), Trabalhos, Processo, Contato, Rodapé.
 
 ### Conteúdo atual (decisões do cliente)
 
@@ -31,6 +31,10 @@ Contexto para o Claude retomar o trabalho neste repositório sem precisar do his
 - Showreel: YouTube `AU0lhWTPHEs` (`CONFIG.showreel`), capa `maxresdefault.jpg` em `.player__cover` no `index.html`.
 - Duração do showreel: `CONFIG.duracao = "00:41"` (vazio = escondida).
 - **Pendente:** o cliente pode querer domínio próprio no futuro (registro.br; branlimfilms.com.br e branlim.com.br estavam livres em 12/11/2026).
+
+- Prévia do hero (pedido em 09/12/2026, referência viniwedding63.netlify.app): trechos dos trabalhos horizontais do YouTube
+  rodando sem som no fundo, lista em `CONFIG.previa` (`inicio` = segundo do trecho, chutado; ajuste se o cliente pedir).
+  Se o cliente mandar um .mp4 curto, ele pode entrar na lista (fica mais leve e limpo que o YouTube).
 
 ### Trabalhos (6 cards, todos reais)
 
