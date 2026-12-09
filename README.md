@@ -68,8 +68,8 @@ Os mesmos valores também estão escritos no HTML como fallback sem JavaScript.
 
 ## Design
 
-- **Cores** (`:root` em `style.css`): `--noite #070B1F`, `--noite-2 #0B1230`, `--royal #1450C8`,
-  `--ceu #4A9BE8`, `--gelo #DCE8F7`, `--papel #ECEBE6`.
+- **Cores** (`:root` em `style.css`, paleta Navy + Butter): `--noite #16324B` (Navy), `--noite-2 #11293F`, `--royal #2C5A82`,
+  `--ceu #E6D3A3`, `--gelo`/`--papel #F3EDDD` (Butter), `--papel-2 #FBF8F0`, `--areia #EBE2CA` (fundo do Contato).
 - **Fontes**: Outfit (300/400/700) e IBM Plex Mono (400/500), via Google Fonts.
 - **Layout**: responsivo com `clamp()`, grid `auto-fit` e `flex-wrap`; breakpoint em 640px.
 

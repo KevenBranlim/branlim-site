@@ -7,7 +7,7 @@ const CONFIG = {
   email:         "kevenbranlim@hotmail.com",
   instagram:     "branlimm",        // sem o @
   showreel:      "https://youtu.be/AU0lhWTPHEs",  // link do YouTube, Vimeo ou arquivo .mp4
-  corDestaque:   "#1450C8"                // #1450C8 · #4A9BE8 · #070B1F
+  corDestaque:   "#2C5A82"                // #2C5A82 · #16324B · #E6D3A3
 };
 /* ===================================================================== */
 

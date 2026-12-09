@@ -94,7 +94,8 @@ O cliente manda: link, cliente, projeto e categoria. Título do card = `Cliente 
 
 ## Visual (não quebrar)
 
-- Cores em `:root`: `--noite #070B1F`, `--noite-2 #0B1230`, `--royal #1450C8`, `--ceu #4A9BE8`, `--gelo #DCE8F7`, `--papel #ECEBE6`.
+- Paleta **Navy #16324B + Butter #F3EDDD** (escolhida pelo cliente em 09/12/2026). Em `:root`: `--noite #16324B`, `--noite-2 #11293F`, `--royal #2C5A82`, `--ceu #E6D3A3`, `--gelo`/`--papel #F3EDDD`, `--papel-2 #FBF8F0`, `--areia #EBE2CA`.
+- Botão principal: Butter com texto Navy (no formulário, invertido: Navy com texto Butter).
 - Fontes: Outfit (texto) e IBM Plex Mono (rótulos), via Google Fonts.
 - Título do hero: `clamp(2.4rem,6vw,5.75rem)`, `max-width:17ch`, `text-wrap:balance`. Fica em 3 linhas no desktop e no celular.
   Se o slogan mudar de tamanho, ajuste e confira por screenshot.
