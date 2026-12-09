@@ -7,11 +7,8 @@ const CONFIG = {
   email:         "kevenbranlim@hotmail.com",
   instagram:     "branlimm",        // sem o @
   showreel:      "https://youtu.be/AU0lhWTPHEs",  // link do YouTube, Vimeo ou arquivo .mp4
-  corDestaque:   "#2C5A82",               // #2C5A82 · #16324B · #E6D3A3
-
-  // Vídeo de fundo do topo (sem som, repetindo). Versão menor para o celular.
-  videoTopo:        "assets/video/headline-1080.mp4",
-  videoTopoCelular: "assets/video/headline-720.mp4"
+  corDestaque:   "#2C5A82"                // #2C5A82 · #16324B · #E6D3A3
+  // Vídeo de fundo do topo: os caminhos ficam no próprio <video id="hero-video"> do index.html
 };
 /* ===================================================================== */
 
@@ -84,8 +81,9 @@ const CONFIG = {
     const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (calmo) return;                                   // fica só o fundo escuro
     v.muted = true; v.defaultMuted = true; v.playsInline = true;
-    v.src = matchMedia('(max-width: 900px)').matches ? CONFIG.videoTopoCelular : CONFIG.videoTopo;
+    if (!v.getAttribute('src')) v.src = matchMedia('(max-width: 900px)').matches ? v.dataset.srcCelular : v.dataset.src;
     v.addEventListener('playing', () => v.classList.add('is-on'));
+    if (!v.paused && v.readyState > 2) v.classList.add('is-on');   // já começou antes deste script
     // Pausa fora da tela, com a aba escondida e com qualquer janela aberta (vídeo, orçamento, FAQ):
     // assim o celular fica leve para animar a janela
     let visivel = true;
@@ -150,6 +148,7 @@ const CONFIG = {
       const form = dlg.querySelector('form'), note = dlg.querySelector('.form__note'), texto = note.textContent;
       const abrir = () => {
         note.textContent = texto;
+        document.querySelectorAll('video').forEach(v => v.pause());   // libera o celular para animar a janela (o do topo volta ao fechar)
         dlg.showModal();
         if (matchMedia('(pointer: fine)').matches) form.nome.focus();   // no celular não abre o teclado sozinho
       };
