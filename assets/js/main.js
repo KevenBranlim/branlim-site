@@ -146,8 +146,20 @@ const CONFIG = {
         if (matchMedia('(pointer: fine)').matches) form.nome.focus();   // no celular não abre o teclado sozinho
       };
       document.querySelectorAll('[data-abre="' + dlg.id + '"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); abrir(); }));
-      dlg.querySelector('.orc__close').addEventListener('click', () => dlg.close());
-      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });   // clique fora fecha
+      // Fecha com animação: põe .fechando, espera a animação acabar e só então fecha de verdade
+      const fechar = () => {
+        if (!dlg.open || dlg.classList.contains('fechando')) return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return dlg.close();
+        dlg.classList.add('fechando');
+        let feito = false;
+        const aoAcabar = e => { if (e.target === dlg) fim(); };
+        const fim = () => { if (feito) return; feito = true; dlg.removeEventListener('animationend', aoAcabar); dlg.classList.remove('fechando'); dlg.close(); };
+        dlg.addEventListener('animationend', aoAcabar);
+        setTimeout(fim, 350);   // garantia, caso a animação não dispare
+      };
+      dlg.querySelector('.orc__close').addEventListener('click', fechar);
+      dlg.addEventListener('click', e => { if (e.target === dlg) fechar(); });   // clique fora fecha
+      dlg.addEventListener('cancel', e => { e.preventDefault(); fechar(); });     // tecla Esc também anima
     });
   })();
 
