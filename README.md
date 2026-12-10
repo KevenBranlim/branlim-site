@@ -60,9 +60,11 @@ Os mesmos valores também estão escritos no HTML como fallback sem JavaScript.
 
 ## Comportamentos (`main.js`)
 
-- **Janelas** (`dialogs`): cada `<dialog class="orc">` abre pelos links com `data-abre="<id>"` (`orcamento` e `faq`).
+- **Janelas** (`dialogs`): cada `<dialog class="orc">` abre pelos links com `data-abre="<id>"` (só `orcamento`).
   O `href` desses links aponta para o WhatsApp, então sem JavaScript (ou sem suporte a `<dialog>`) o link abre o WhatsApp direto.
-  `#form` (orçamento) e `#faq-form` (dúvida) montam a mensagem e abrem `wa.me`.
+  `#form` (orçamento) monta a mensagem e abre `wa.me`.
+- **Dúvidas** (`section.faq#duvidas`, no rodapé): acordeão em HTML puro (`<details name="faq">`, um aberto por vez), sem JavaScript.
+  A altura anima com `::details-content` + `interpolate-size` onde o navegador suporta; nos outros, abre na hora.
 - **Prévia dos trabalhos** (`workPreviews`): cards com `data-preview` ganham um `<video class="work__preview">` mudo em loop.
   Com mouse (`hover: hover` e `pointer: fine`), toca só no `mouseenter`; no toque, toca o card na faixa central da tela (IntersectionObserver, `rootMargin -30%`).
   Classe `.is-live` faz o fade. Ignora `prefers-reduced-motion` e `saveData` (pedido do cliente), tenta de novo a cada toque

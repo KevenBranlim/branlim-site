@@ -27,14 +27,16 @@ Contexto para o Claude retomar o trabalho neste repositório sem precisar do his
 - Texto na **primeira pessoa** ("O que eu filmo", "eu respondo com uma proposta"). Não volte para "a gente".
 - Contatos (bloco `CONFIG` em `main.js`, repetidos no HTML como fallback): cidade Estreito/MA,
   WhatsApp `5599991540347` / (99) 99154-0347, Instagram `branlimm`. O e-mail público está no `CONFIG`.
-- **Janelas** usam `data-abre="<id>"`. **Orçamento** (09/12/2026): links com `data-abre="orcamento"` (menu, botão do topo, "Quero o meu aqui" e, desde 10/12/2026, o bloco "Vamos filmar a sua história?" no rodapé, `.footer__faq.footer__orc`, logo acima do FAQ) abrem o `<dialog id="orcamento">`,
+- **Janelas** usam `data-abre="<id>"`. **Orçamento** (09/12/2026): links com `data-abre="orcamento"` (menu, botão do topo, "Quero o meu aqui" e, desde 10/12/2026, o bloco "Vamos filmar a sua história?" no rodapé, `.footer__faq.footer__orc`, logo acima das Dúvidas) abrem o `<dialog id="orcamento">`,
   onde mora o `<form id="form">`. O `href` desses links é o wa.me (funciona sem JavaScript). No celular a janela abre como gaveta de baixo.
 - **Animação das janelas** (09/12/2026): abre com `orc-in` (celular: `orc-up`), fundo em fade e conteúdo em cascata; começa após ~0,05 s (`both`) e o `abrir()` pausa todos os vídeos antes do `showModal()`: no Safari do iPhone, sem isso, a do Orçamento (aberta em cima do vídeo do topo) "pulava" sem animar. Fecha pela função `fechar()` do `main.js`
   (classe `.fechando`, depois `close()`). No celular o fundo não tem desfoque (pesava e travava a animação). O ✕ tem `z-index:2` (sem isso o título animado cobre o botão).
 - **Fade na rolagem** (09/12/2026, pedido do cliente): blocos entram com fade ao descer e saem com fade ao subir (função `revelar` no `main.js`, classes `.rv`/`.is-in`).
-- **FAQ** (09/12/2026): botão "FAQ · Tirar dúvidas" no fim da página (`.footer__faq`, antes da logo do rodapé) abre o `<dialog id="faq">`
-  com nome + dúvida; envia para o WhatsApp como "Olá, Branlim! Tenho uma dúvida." Não há perguntas e respostas prontas:
-  se o cliente mandar uma lista, dá para pôr um acordeão (`<details>`) acima do formulário. Não invente respostas sobre preço, prazo ou região.
+- **Dúvidas / FAQ** (10/12/2026): o botão e a janela de FAQ foram **tirados**. No lugar, logo abaixo do bloco de orçamento do rodapé,
+  fica a seção `<section class="faq" id="duvidas">`: título "Tem dúvida? Aqui estão as respostas." à esquerda e 6 perguntas em acordeão
+  (`<details class="faq__item" name="faq">`, abre uma por vez, "+" vira "−") à direita; no celular (≤900px) fica uma coluna só.
+  O cliente pediu para o Claude escrever as respostas (para passar confiança). Elas **não citam preço nem prazo exato** ("vem na proposta").
+  A resposta sobre outras cidades diz que ele viaja e cobra o deslocamento na proposta: se o cliente corrigir, ajuste o texto.
 - **Topo**: só slogan e botões (a linha "Produtora audiovisual · Estreito/MA" foi tirada em 09/12/2026, para ficar clean).
   No celular, texto e botões centralizados (botões empilhados com a mesma largura).
 - O formulário não tem backend: abre o WhatsApp com a mensagem "Olá, Branlim! Quero um orçamento." e os dados preenchidos.

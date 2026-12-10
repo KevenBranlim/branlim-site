@@ -109,7 +109,7 @@ const CONFIG = {
   (function revelar(){
     // roda mesmo com "Reduzir movimento" ligado (aí o CSS faz só o fade, sem deslizar)
     if (!('IntersectionObserver' in window)) return;
-    const itens = document.querySelectorAll('main .sec-head, .player, .card, .work, .footer__faq, .footer__logo, .footer__channels, .footer__bar');
+    const itens = document.querySelectorAll('main .sec-head, .player, .card, .work, .footer__faq, .faq__intro, .faq__item, .footer__logo, .footer__channels, .footer__bar');
     const io = new IntersectionObserver(es => {
       // os que entram juntos aparecem em cascata, de cima para baixo
       es.filter(e => e.isIntersecting)
@@ -194,17 +194,6 @@ const CONFIG = {
       dlg.addEventListener('cancel', e => { e.preventDefault(); fechar(); });     // tecla Esc também anima
     });
   })();
-
-  // FAQ → dúvida pronta no WhatsApp
-  $('#faq-form').addEventListener('submit', e => {
-    e.preventDefault();
-    const f = e.target, note = $('#faq-note');
-    if (!f.nome.value.trim()) { f.nome.focus(); note.textContent = 'Preencha seu nome para continuar.'; return; }
-    if (!f.duvida.value.trim()) { f.duvida.focus(); note.textContent = 'Escreva sua dúvida para continuar.'; return; }
-    const texto = `Olá, Branlim! Tenho uma dúvida.\n\nNome: ${f.nome.value.trim()}\n\n${f.duvida.value.trim()}`;
-    window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
-    note.textContent = 'Abrindo o WhatsApp…';
-  });
 
   // Máscara simples para o telefone
   $('#f-whats').addEventListener('input', e => {

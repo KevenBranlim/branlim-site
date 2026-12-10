@@ -16,7 +16,7 @@
 <!-- Capas dos trabalhos e do showreel vêm do YouTube e do Vimeo: abre a conexão cedo -->
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://i.vimeocdn.com">
-<link rel="stylesheet" href="assets/css/style.css?v=2026120917">
+<link rel="stylesheet" href="assets/css/style.css?v=2026121001">
 </head>
 <body>
 
@@ -177,10 +177,40 @@
       <p class="footer__faq-t">Vamos filmar a sua <strong>história?</strong></p>
       <a class="footer__faq-btn mono" href="https://wa.me/5599991540347" data-abre="orcamento">Pedir orçamento</a>
     </div>
-    <div class="footer__faq">
-      <p class="footer__faq-t">Ficou com alguma <strong>dúvida?</strong></p>
-      <a class="footer__faq-btn mono" href="https://wa.me/5599991540347" data-abre="faq">FAQ · Tirar dúvidas</a>
-    </div>
+    <!-- Dúvidas: perguntas e respostas em acordeão (<details>), logo abaixo do bloco de orçamento -->
+    <section class="faq" id="duvidas" aria-labelledby="t-duvidas">
+      <div class="faq__intro">
+        <span class="faq__kicker mono">Dúvidas</span>
+        <h2 id="t-duvidas" class="faq__title"><em>Tem dúvida?</em> Aqui estão as respostas.</h2>
+        <p class="faq__lead">Se ainda ficou alguma dúvida sobre como eu trabalho ou o que você recebe ao contratar a BRANLIM Films, aqui estão as respostas.</p>
+      </div>
+      <div class="faq__list">
+        <details class="faq__item" name="faq">
+          <summary>Como funciona o processo de criação?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>Começa com uma conversa: você me conta a sua história, o objetivo do vídeo e onde ele vai ser usado. Com isso eu monto uma proposta com o que vai ser filmado, o prazo e o valor. Depois vem a filmagem, a edição com cor e som tratados e, por fim, a entrega do filme pronto.</p></div>
+        </details>
+        <details class="faq__item" name="faq">
+          <summary>Que tipos de vídeo você faz?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>Publicidade (comerciais e campanhas), filmes institucionais para empresas, cobertura de eventos (casamentos, aniversários, formaturas e shows) e conteúdo para redes sociais, como reels e vídeos verticais.</p></div>
+        </details>
+        <details class="faq__item" name="faq">
+          <summary>Quanto tempo leva para entregar um projeto?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>Depende do tamanho do projeto: um vídeo para redes fica pronto bem antes do filme de um casamento, por exemplo. O prazo vem escrito na proposta antes de você fechar, então você sabe exatamente quando vai receber.</p></div>
+        </details>
+        <details class="faq__item" name="faq">
+          <summary>Posso pedir ajustes depois da entrega?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>Pode. Antes da versão final, você assiste e me diz o que quer mudar, seja um corte, um trecho ou um texto. Quantas rodadas de ajuste estão incluídas fica combinado na proposta.</p></div>
+        </details>
+        <details class="faq__item" name="faq">
+          <summary>Você atende fora de Estreito/MA?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>Atendo Estreito e região, e também viajo para projetos em outras cidades. Me conta onde vai ser que eu incluo o deslocamento na proposta.</p></div>
+        </details>
+        <details class="faq__item" name="faq">
+          <summary>Como faço para contratar?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>Clique em “Pedir orçamento”, preencha seus dados e me conte sobre o projeto. A mensagem chega no meu WhatsApp e eu respondo com uma proposta. Com tudo combinado, a data fica reservada para você.</p></div>
+        </details>
+      </div>
+    </section>
     <img class="footer__logo" src="assets/img/logo.svg" alt="BRANLIM Films" width="1652" height="167" loading="lazy" decoding="async">
     <div class="footer__channels mono">
       <a id="lnk-whats" href="https://wa.me/5599991540347" target="_blank" rel="noopener">WhatsApp · <span data-cfg="whatsappTexto">(99) 99154-0347</span></a>
@@ -222,29 +252,11 @@
   </div>
 </dialog>
 
-<!-- Janela de dúvidas (FAQ): aberta pelo botão do rodapé; a dúvida vai pronta para o WhatsApp -->
-<dialog class="orc" id="faq" aria-labelledby="t-faq">
-  <div class="orc__box">
-    <button class="orc__close" type="button" aria-label="Fechar">✕</button>
-    <div class="orc__head">
-      <span class="orc__kicker mono">FAQ · Dúvidas</span>
-      <h2 id="t-faq" class="orc__title"><em>Ficou com alguma</em> dúvida?</h2>
-      <p class="orc__lead">Escreve aqui sobre o serviço, valores, datas ou como funciona. Eu respondo no WhatsApp.</p>
-    </div>
-    <form class="form" id="faq-form" novalidate>
-      <div class="field"><label for="q-nome">Nome</label><input id="q-nome" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required></div>
-      <div class="field"><label for="q-duvida">Sua dúvida</label><textarea id="q-duvida" name="duvida" rows="5" placeholder="Ex.: você filma fora de Estreito? Quanto tempo leva para entregar?" required></textarea></div>
-      <button class="btn btn--primary" type="submit">Enviar minha dúvida</button>
-      <p class="form__note" id="faq-note">Sua dúvida abre direto no meu WhatsApp.</p>
-    </form>
-  </div>
-</dialog>
-
 <dialog class="lightbox" id="lightbox" aria-label="Vídeo">
   <button class="lightbox__close" type="button" aria-label="Fechar vídeo">✕</button>
   <div class="lightbox__frame" id="lightbox-frame"></div>
 </dialog>
 
-<script src="assets/js/main.js?v=2026120917" defer></script>
+<script src="assets/js/main.js?v=2026121001" defer></script>
 </body>
 </html>
