@@ -27,7 +27,7 @@ Contexto para o Claude retomar o trabalho neste repositório sem precisar do his
 - Texto na **primeira pessoa** ("O que eu filmo", "eu respondo com uma proposta"). Não volte para "a gente".
 - Contatos (bloco `CONFIG` em `main.js`, repetidos no HTML como fallback): cidade Estreito/MA,
   WhatsApp `5599991540347` / (99) 99154-0347, Instagram `branlimm`. O e-mail público está no `CONFIG`.
-- **Janelas** usam `data-abre="<id>"`. **Orçamento** (09/12/2026): links com `data-abre="orcamento"` (menu, botão do topo, "Quero o meu aqui") abrem o `<dialog id="orcamento">`,
+- **Janelas** usam `data-abre="<id>"`. **Orçamento** (09/12/2026): links com `data-abre="orcamento"` (menu, botão do topo, "Quero o meu aqui" e, desde 10/12/2026, o bloco "Vamos filmar a sua história?" no rodapé, `.footer__faq.footer__orc`, logo acima do FAQ) abrem o `<dialog id="orcamento">`,
   onde mora o `<form id="form">`. O `href` desses links é o wa.me (funciona sem JavaScript). No celular a janela abre como gaveta de baixo.
 - **Animação das janelas** (09/12/2026): abre com `orc-in` (celular: `orc-up`), fundo em fade e conteúdo em cascata; começa após ~0,05 s (`both`) e o `abrir()` pausa todos os vídeos antes do `showModal()`: no Safari do iPhone, sem isso, a do Orçamento (aberta em cima do vídeo do topo) "pulava" sem animar. Fecha pela função `fechar()` do `main.js`
   (classe `.fechando`, depois `close()`). No celular o fundo não tem desfoque (pesava e travava a animação). O ✕ tem `z-index:2` (sem isso o título animado cobre o botão).
