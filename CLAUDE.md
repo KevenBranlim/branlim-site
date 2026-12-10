@@ -36,7 +36,7 @@ Contexto para o Claude retomar o trabalho neste repositório sem precisar do his
   fica a seção `<section class="faq" id="duvidas">`: título "Tem dúvida? Aqui estão as respostas." à esquerda e 6 perguntas em acordeão
   (`<details class="faq__item" name="faq">`, abre uma por vez, "+" vira "−") à direita; no celular (≤900px) fica uma coluna só.
   O cliente pediu para o Claude escrever as respostas (para passar confiança). Elas **não citam preço nem prazo exato** ("vem na proposta").
-  A pergunta "Você atende em outras cidades e estados?" (nome escolhido pelo cliente) diz que ele viaja e cobra o deslocamento na proposta: se o cliente corrigir, ajuste o texto.
+  A pergunta "Você atende em outras cidades e estados?" (nome escolhido pelo cliente) responde só que ele atende em toda e qualquer região, outras cidades e estados (10/12/2026, pedido do cliente: **sem citar Estreito/MA** nem deslocamento).
 - **Topo**: só slogan e botões (a linha "Produtora audiovisual · Estreito/MA" foi tirada em 09/12/2026, para ficar clean).
   No celular, texto e botões centralizados (botões empilhados com a mesma largura).
 - O formulário não tem backend: abre o WhatsApp com a mensagem "Olá, Branlim! Quero um orçamento." e os dados preenchidos.
